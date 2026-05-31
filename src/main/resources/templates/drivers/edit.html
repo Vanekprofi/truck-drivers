@@ -1,0 +1,11 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><title>Редактировать водителя</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><div class="container"><h2>✏️ Редактирование водителя</h2>
+<form th:action="@{/drivers/edit/{id}(id=${driver.id})}" th:object="${driver}" method="post">
+<div class="form-group"><label>Фамилия *</label><input type="text" th:field="*{surname}" required><span class="error" th:if="${#fields.hasErrors('surname')}" th:errors="*{surname}"></span></div>
+<div class="form-group"><label>Имя *</label><input type="text" th:field="*{name}" required><span class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span></div>
+<div class="form-group"><label>Отчество</label><input type="text" th:field="*{middleName}"></div>
+<div class="form-group"><label>Дата рождения</label><input type="date" th:field="*{birthDate}"></div>
+<div class="form-group"><label>Телефон *</label><input type="tel" th:field="*{phoneNumber}" pattern="\d{11}" required></div>
+<div class="form-group"><label>Номер прав *</label><input type="text" th:field="*{licenseNumber}" required readonly style="background:#eee;"></div>
+<div class="form-group"><label>Статус</label><select th:field="*{driverStatus}"><option th:each="s : ${statuses}" th:value="${s}" th:text="${s.displayName}"></option></select></div>
+<div class="form-actions"><button class="btn btn-primary">💾 Сохранить</button><a th:href="@{/drivers}" class="btn btn-secondary">↩️ Отмена</a></div></form></div></body></html>

@@ -1,0 +1,11 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><title>Добавить рейс</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><div class="container"><h2>➕ Добавить рейс</h2>
+<form th:action="@{/trips/add}" th:object="${trip}" method="post">
+<div class="form-group"><label>Водитель *</label><select th:field="*{driverId}"><option th:each="d : ${drivers}" th:value="${d.id}" th:text="${d.surname + ' ' + d.name}"></option></select></div>
+<div class="form-group"><label>Грузовик *</label><select th:field="*{truckId}"><option th:each="t : ${trucks}" th:value="${t.id}" th:text="${t.brand + ' ' + t.model + ' (' + t.plateNumber + ')'}"></option></select></div>
+<div class="form-group"><label>Груз *</label><select th:field="*{cargoId}"><option th:each="c : ${cargos}" th:value="${c.id}" th:text="${c.description + ' (' + c.weightTons + 'т)'}"></option></select></div>
+<div class="form-group"><label>Маршрут *</label><select th:field="*{routeId}"><option th:each="r : ${routes}" th:value="${r.id}" th:text="${r.origin + ' → ' + r.destination}"></option></select></div>
+<div class="form-group"><label>Дата отправления (план) *</label><input type="date" th:field="*{departureDate}" required></div>
+<div class="form-group"><label>Дата прибытия (план) *</label><input type="date" th:field="*{arrivalDate}" required></div>
+<div class="form-group"><label>Статус</label><select th:field="*{tripStatus}"><option th:each="s : ${statuses}" th:value="${s}" th:text="${s.displayName}"></option></select></div>
+<div class="form-actions"><button class="btn btn-primary">💾 Сохранить</button><a th:href="@{/trips}" class="btn btn-secondary">↩️ Отмена</a></div></form></div></body></html>

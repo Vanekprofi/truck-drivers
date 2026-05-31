@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Система управления грузоперевозками</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <h1>🚛 Система управления грузоперевозками</h1>
+    
+    <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+    <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+    
+    <nav class="menu">
+        <a th:href="@{/drivers}">👨‍✈️ Водители</a>
+        <a th:href="@{/trucks}">🚚 Грузовики</a>
+        <a th:href="@{/cargos}">📦 Грузы</a>
+        <a th:href="@{/routes}">🗺️ Маршруты</a>
+        <a th:href="@{/trips}">🔄 Рейсы</a>
+    </nav>
+    
+    <div class="info">
+        <p>Выберите раздел в меню для управления данными.</p>
+    </div>
+</div>
+</body>
+</html>

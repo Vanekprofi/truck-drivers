@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<projectDocumentation xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                      xsi:noNamespaceSchemaLocation="documentation.xsd">
+    
+    <project>
+        <name>Truck Drivers Management System</name>
+        <version>1.0.0</version>
+        <author>Иван Шулепов, группа ИТ-2</author>
+        <description>
+            Веб-приложение для управления грузоперевозками с реализацией CRUD-операций
+            для сущностей: Водитель, Грузовик, Груз, Маршрут, Рейс.
+        </description>
+    </project>
+    
+    <technologyStack>
+        <language>Java 17</language>
+        <framework>Spring Boot 3.2.0</framework>
+        <persistence>Spring Data JPA + Hibernate</persistence>
+        <database>PostgreSQL 15+</database>
+        <frontend>Thymeleaf + HTML5 + CSS3</frontend>
+        <buildTool>Maven</buildTool>
+    </technologyStack>
+    
+    <databaseSchema>
+        <schema name="truck_drivers">
+            <table name="Drivers">
+                <description>Информация о водителях</description>
+                <columns>
+                    <column name="id" type="SERIAL" primaryKey="true"/>
+                    <column name="surname" type="VARCHAR(50)" nullable="false"/>
+                    <column name="name" type="VARCHAR(50)" nullable="false"/>
+                    <column name="middle_name" type="VARCHAR(50)"/>
+                    <column name="birth_date" type="DATE"/>
+                    <column name="phone_number" type="VARCHAR(11)" nullable="false"/>
+                    <column name="license_number" type="VARCHAR(30)" nullable="false" unique="true"/>
+                    <column name="driver_status" type="ENUM(Driver_statuses)"/>
+                </columns>
+            </table>
+            
+            <table name="Trucks">
+                <description>Информация о грузовиках</description>
+                <columns>
+                    <column name="id" type="SERIAL" primaryKey="true"/>
+                    <column name="brand" type="VARCHAR(50)" nullable="false"/>
+                    <column name="model" type="VARCHAR(50)" nullable="false"/>
+                    <column name="year" type="INTEGER"/>
+                    <column name="capasity_tons" type="NUMERIC(10,0)" nullable="false"/>
+                    <column name="plate_number" type="VARCHAR(20)" nullable="false" unique="true"/>
+                    <column name="truck_status" type="ENUM(Truck_statuses)"/>
+                </columns>
+            </table>
+            
+            <table name="Cargos">
+                <description>Информация о грузах</description>
+                <columns>
+                    <column name="id" type="SERIAL" primaryKey="true"/>
+                    <column name="description" type="VARCHAR(50)" nullable="false"/>
+                    <column name="weight_tons" type="NUMERIC(10,0)" nullable="false"/>
+                    <column name="sender" type="VARCHAR(100)" nullable="false"/>
+                    <column name="receiver" type="VARCHAR(100)" nullable="false"/>
+                    <column name="type" type="ENUM(Cargo_types)"/>
+                    <column name="cargo_status" type="ENUM(Cargo_statuses)"/>
+                </columns>
+            </table>
+            
+            <table name="Routes">
+                <description>Маршруты перевозок</description>
+                <columns>
+                    <column name="id" type="SERIAL" primaryKey="true"/>
+                    <column name="origin" type="VARCHAR(50)" nullable="false"/>
+                    <column name="destination" type="VARCHAR(50)" nullable="false"/>
+                </columns>
+            </table>
+            
+            <table name="Trips">
+                <description>Рейсы (связующая таблица)</description>
+                <columns>
+                    <column name="id" type="SERIAL" primaryKey="true"/>
+                    <column name="driver_id" type="INTEGER" foreignKey="Drivers.id" nullable="false"/>
+                    <column name="truck_id" type="INTEGER" foreignKey="Trucks.id" nullable="false"/>
+                    <column name="cargo_id" type="INTEGER" foreignKey="Cargos.id" nullable="false"/>
+                    <column name="route_id" type="INTEGER" foreignKey="Routes.id" nullable="false"/>
+                    <column name="departure_date" type="DATE" nullable="false"/>
+                    <column name="departure_date_actual" type="DATE"/>
+                    <column name="arrival_date" type="DATE" nullable="false"/>
+                    <column name="arrival_date_actual" type="DATE"/>
+                    <column name="trip_status" type="ENUM(Trip_statuses)"/>
+                </columns>
+            </table>
+        </schema>
+    </databaseSchema>
+    
+    <functionalRequirements>
+        <requirement id="FR1">
+            <name>Просмотр данных</name>
+            <description>Отображение списка записей для каждой таблицы с пагинацией</description>
+        </requirement>
+        <requirement id="FR2">
+            <name>Добавление данных</name>
+            <description>Форма создания новой записи с валидацией входных значений</description>
+        </requirement>
+        <requirement id="FR3">
+            <name>Редактирование данных</name>
+            <description>Изменение существующих записей с проверкой корректности</description>
+        </requirement>
+        <requirement id="FR4">
+            <name>Удаление данных</name>
+            <description>Удаление записей с подтверждением и обработкой ошибок</description>
+        </requirement>
+    </functionalRequirements>
+    
+    <validationRules>
+        <rule entity="Driver">
+            <field name="surname" rule="NotBlank"/>
+            <field name="name" rule="NotBlank"/>
+            <field name="phoneNumber" rule="Pattern: ^\d{11}$"/>
+            <field name="licenseNumber" rule="NotBlank, Unique"/>
+        </rule>
+        <rule entity="Truck">
+            <field name="brand" rule="NotBlank"/>
+            <field name="model" rule="NotBlank"/>
+            <field name="capacityTons" rule="Positive"/>
+            <field name="plateNumber" rule="NotBlank, Unique"/>
+        </rule>
+    </validationRules>
+    
+    <deployment>
+        <step>1. Установите PostgreSQL и создайте базу данных</step>
+        <step>2. Выполните SQL-скрипт создания схемы из файла Бд (2).txt</step>
+        <step>3. Настройте application.properties с параметрами подключения</step>
+        <step>4. Запустите проект: mvn spring-boot:run</step>
+        <step>5. Откройте http://localhost:8080 в браузере</step>
+    </deployment>
+    
+</projectDocumentation>

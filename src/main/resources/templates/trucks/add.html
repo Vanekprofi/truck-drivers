@@ -1,0 +1,10 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><title>Добавить грузовик</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><div class="container"><h2>➕ Добавить грузовик</h2>
+<form th:action="@{/trucks/add}" th:object="${truck}" method="post">
+<div class="form-group"><label>Марка *</label><input type="text" th:field="*{brand}" required><span class="error" th:if="${#fields.hasErrors('brand')}" th:errors="*{brand}"></span></div>
+<div class="form-group"><label>Модель *</label><input type="text" th:field="*{model}" required><span class="error" th:if="${#fields.hasErrors('model')}" th:errors="*{model}"></span></div>
+<div class="form-group"><label>Год выпуска</label><input type="number" th:field="*{year}"></div>
+<div class="form-group"><label>Грузоподъёмность (т) *</label><input type="number" step="0.1" th:field="*{capacityTons}" required><span class="error" th:if="${#fields.hasErrors('capacityTons')}" th:errors="*{capacityTons}"></span></div>
+<div class="form-group"><label>Гос. номер *</label><input type="text" th:field="*{plateNumber}" required><span class="error" th:if="${#fields.hasErrors('plateNumber')}" th:errors="*{plateNumber}"></span></div>
+<div class="form-group"><label>Статус</label><select th:field="*{truckStatus}"><option th:each="s : ${statuses}" th:value="${s}" th:text="${s.displayName}"></option></select></div>
+<div class="form-actions"><button class="btn btn-primary">💾 Сохранить</button><a th:href="@{/trucks}" class="btn btn-secondary">↩️ Отмена</a></div></form></div></body></html>
